@@ -35,6 +35,7 @@ print(ip["location"]["city"], ip["network"]["asn"], ip["network"]["connection_ty
 
 print(ipw.blacklist("185.220.101.4")["listed"])
 print(ipw.mac("00:1A:2B:3C:4D:5E")["vendor"]["company"])
+print(ipw.asn("AS15169")["name"])
 ```
 
 ## Command line
@@ -64,6 +65,7 @@ Report        https://ipwhois.net/domain/dns.google
 | `blacklist_batch(ips)` | paid plan | many addresses in one call |
 | `mac(mac)` | yes | vendor, block and device type of a MAC address or OUI |
 | `mac_search(vendor)` | paid plan | OUI blocks registered to a vendor |
+| `asn(asn)` | yes | who runs an AS number, its countries and how many IPv4 and IPv6 ranges it holds |
 | `usage()` | yes | plan and quota of your key, not counted |
 
 Options: `IPWhois(api_key=None, timeout=10.0, user_agent=None)`.

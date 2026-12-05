@@ -49,11 +49,13 @@ class ClientTest(unittest.TestCase):
         c.ip("8.8.8.8", fields=["location", "network"])
         c.blacklist_batch(["1.1.1.1"])
         c.mac("00:1A:2B")
+        c.asn("AS15169")
         self.assertEqual(seen[0].full_url, "https://ipwhois.net/api/v1/ip/8.8.8.8?fields=location%2Cnetwork")
         self.assertEqual(seen[0].get_header("X-api-key"), "k1")
         self.assertEqual(seen[1].get_method(), "POST")
         self.assertEqual(json.loads(seen[1].data), {"ips": ["1.1.1.1"]})
         self.assertEqual(seen[2].full_url, "https://ipwhois.net/api/v1/mac/00%3A1A%3A2B")
+        self.assertEqual(seen[3].full_url, "https://ipwhois.net/api/v1/asn/15169")
 
     def test_errors(self):
         c = IPWhois(api_key="k", opener=opener({"success": False, "error": {"code": "rate_limited", "message": "Slow down."}}, 429))

@@ -16,7 +16,7 @@ import urllib.request
 from typing import Any, Callable, Dict, Mapping, Optional, Sequence
 
 __all__ = ["IPWhois", "IPWhoisError", "__version__"]
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 API = "https://ipwhois.net/api/v1"
 LOOKUP = "https://ipwhois.net/api/ext/v1/lookup.php"
@@ -100,6 +100,13 @@ class IPWhois:
     def mac_search(self, vendor: str) -> Json:
         """OUI blocks registered to a vendor name (paid plans)."""
         return self._request(API + "/mac/search?vendor=" + urllib.parse.quote(vendor.strip(), safe=""), key=True)
+
+    def asn(self, asn: "str | int") -> Json:
+        """Who runs an autonomous system, where, and how much address space it holds. Needs a key; counts as one IP lookup."""
+        n = str(asn).strip()
+        if n[:2].upper() == "AS":
+            n = n[2:]
+        return self._request(API + "/asn/" + urllib.parse.quote(n, safe=""), key=True)
 
     def usage(self) -> Json:
         """Plan, rate limit and quota of your key. Does not count against the quota."""
